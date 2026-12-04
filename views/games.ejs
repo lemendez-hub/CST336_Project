@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games</title>
+    <%- include('partials/includes.ejs') %>
+</head>
+<body>
+    <%- include('partials/navbar.ejs') %>
+
+    <h1>Games</h1>
+    
+    <% for (let game of games) { %>
+        <h2><%= game.game_name %></h2>
+        <p>Genre: <%= game.genre %></p>
+
+        <form action="/addGame" method="post">
+            <input type="hidden" name="gameId" value="<%= game.game_id %>">
+            <button>Add to Library</button>
+        </form>
+
+        <form action="/updateGameStatus" method="post">
+            <input type="hidden" name="gameId" value="<%= game.game_id %>">
+            <select name="status">
+                <option value="Owned">Owned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <button>Update Status</button>
+        </form>
+
+    <% } %>
+    <%- include('partials/footer.ejs') %>
+</body>
+</html>
