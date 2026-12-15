@@ -1,37 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Games</title>
     <%- include('partials/includes.ejs') %>
 </head>
-<body>
+
+<body class="body">
     <%- include('partials/navbar.ejs') %>
-
-    <h1>Games</h1>
     
-    <% for (let game of games) { %>
-        <h2><%= game.game_name %></h2>
-        <p>Genre: <%= game.genre %></p>
+    <header>
+        <h1 class="header">Games Library</h1>
+    </header>
+    
+    <main>
+        <div class="container">
+            <% for (let game of games) { %>
 
-        <form action="/addGame" method="post">
-            <input type="hidden" name="gameId" value="<%= game.game_id %>">
-            <button>Add to Library</button>
-        </form>
+                <div class="specific-game">
+                    
+                    <h2 class="header2">
+                        <%= game.game_name %>
+                    </h2>
+                    
+                    <p class="genre">Genre: <%= game.genre %></p>
+                    
+                    <button class="btn1" onclick="addGame('<%= game.game_id %>', event)">Add to Library</button>
+                </div>
+            <% } %>
+        </div>
+        
+        <h2 class="header2">RAWG Games</h2>
+        
+        <div class="btn3-container">
+            <button class="btn3" onclick="retrieveGames()">Retrieve RAWG Games</button>
+        </div>
+        <div id="rawgGamesContainer"></div>
+    </main>
+    
+    <script>
+        async function addGame(gameId, event, gameName, genre, releaseDate) {
+            let addResult = await fetch('/addGame', {
+                method: 'POST',
+                //AI help for this line below, kept getting error in console
+                headers: 
+                {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'gameId=' + gameId +
+                    '&gameName=' + encodeURIComponent(gameName) +
+                    '&genre=' + encodeURIComponent(genre) +
+                    '&releaseDate=' + encodeURIComponent(releaseDate)
+            });
+            
+            let addData = await addResult.json();
+            
+            if (addData.successful) {
+                event.target.textContent = "Added Game";
+                event.target.disabled = true;
+            }
+            else {
+                alert(addData.message);
+            }
+        };
 
-        <form action="/updateGameStatus" method="post">
-            <input type="hidden" name="gameId" value="<%= game.game_id %>">
-            <select name="status">
-                <option value="Owned">Owned</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
-            </select>
+        async function retrieveGames() {
+            let rawgResult = await fetch('/rawgGames');
+            let rawgData = await rawgResult.json();
 
-            <button>Update Status</button>
-        </form>
+            let container = document.getElementById('rawgGamesContainer');
 
-    <% } %>
+            for (let game of rawgData) {
+                let card = document.createElement('div');
+                card.className = 'specific-game';
+
+                let gameName = document.createElement('p');
+                gameName.className = 'p';
+                gameName.textContent = game.name;
+                card.appendChild(gameName);
+
+                let addButton = document.createElement('button');
+                addButton.className = 'btn4';
+                addButton.textContent = "Add Game to Library";
+
+                addButton.onclick = function (event) {
+                    let genre = '';
+
+                    if (game.genres.length > 0) {
+                        genre = game.genres[0].name;
+                    };
+
+                    addGame(game.id, event, game.name, genre, game.released);
+                }
+
+                card.appendChild(addButton);
+                container.appendChild(card);
+            }
+        }
+    </script>
+
     <%- include('partials/footer.ejs') %>
 </body>
+
 </html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Library</title>
+    <%- include('partials/includes.ejs') %>
+</head>
+
+<body class="body">
+    <%- include('partials/navbar.ejs') %>
+    
+    <h1 class="header">COMMUNITY USER LIBRARY</h1>
+    
+    <% let username = null; %>
+    
+    <% for (let library of communityLibrary) { %>
+        <% if (username !== library.username) { %>
+            <% username = library.username; %>
+            
+            <h2 class="header2">
+                <%= username %>'s Library
+            </h2>
+        <% } %>
+        
+        <div class="specific-game">
+            <p>
+                <strong>
+                    <%= library.game_name %>
+                </strong>
+                (<%= library.genre %>) — Status: <%= library.status %>
+            </p>
+        </div>
+    <% } %>
+    
+    <%- include('partials/footer.ejs') %>
+</body>
+
+</html>

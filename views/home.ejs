@@ -1,16 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home</title>
     <%- include('partials/includes.ejs') %>
 </head>
-<body>
-    <%- include('partials/navbar.ejs') %>
-    <a href="/newUser">Create User</a>
-    <a href="/login">Login</a>
 
+<body class="body">
+    <%- include('partials/navbar.ejs') %>
+    
+    <header>
+        <h1 class="header">Home</h1>
+    </header>
+    
+    <main class="text-center">
+        <div class="specific-game">
+            <a class="btn btn1" href="/newUser">Create User</a>
+            
+            <a class="btn btn1" href="/login">Login</a>
+        </div>
+    </main>
+    
     <%- include('partials/footer.ejs') %>
 </body>
+
 </html>

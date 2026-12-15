@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Library</title>
+
+    <%- include('partials/includes.ejs') %>
+</head>
+
+<body class="body">
+    <%- include('partials/navbar.ejs') %>
+
+    <header>
+        <h1 class="header">My Library</h1>
+    </header>
+
+    <main>
+        <div class="specific-game text-center">
+            <form action="/userLibrary" method="get">
+                <label for="genre">Genre:</label>
+
+                <select class="btn2" name="genre" id="genre">
+                    <option value="">All Genres</option>
+
+                    <% for (let genre of genres) { %>
+
+                        <option value="<%= genre.genre %>"
+                            <% if (selectedGenre == genre.genre) { %>
+                                selected
+                            <% } %>>
+                            <%= genre.genre %>
+                        </option>
+
+                    <% } %>
+                </select>
+
+                <br>
+                <br>
+
+                <fieldset>
+                    <legend class="header2">Game Status:</legend>
+
+                    <label>
+                        <input type="radio" name="status" value=""
+                            <% if (selectedStatus == "") { %>
+                                checked
+                            <% } %>>
+                        All
+                    </label>
+
+                    <label>
+                        <input type="radio" name="status" value="Owned"
+                            <% if (selectedStatus == "Owned") { %>
+                                checked
+                            <% } %>>
+                        Owned
+                    </label>
+
+                    <label>
+                        <input type="radio" name="status" value="In Progress"
+                            <% if (selectedStatus == "In Progress") { %>
+                                checked
+                            <% } %>>
+                        In Progress
+                    </label>
+
+                    <label>
+                        <input type="radio" name="status" value="Completed"
+                            <% if (selectedStatus == "Completed") { %>
+                                checked
+                            <% } %>>
+                        Completed
+                    </label>
+
+                </fieldset>
+
+                <br>
+
+                <button class="btn1" type="submit">Filter Games</button>
+
+                <a class="btn btn2" href="/userLibrary">Clear Filters</a>
+
+            </form>
+
+        </div>
+
+        <% if (games.length == 0) { %>
+
+            <p class="text-center">No games found.</p>
+
+        <% } %>
+
+        <div class="container">
+
+            <% for (let game of games) { %>
+
+                <div class="specific-game">
+
+                    <h2 class="header2">
+                        <%= game.game_name %>
+                    </h2>
+
+                    <p class="genre">
+                        Genre: <%= game.genre %>
+                    </p>
+
+                    <p>
+                        Status: <%= game.status %>
+                    </p>
+
+                    <form action="/updateGameStatus" method="post">
+
+                        <input type="hidden" name="gameId" value="<%= game.game_id %>">
+
+                        <label for="status-<%= game.game_id %>">Update Status:</label>
+
+                        <select class="btn2" name="status"
+                            id="status-<%= game.game_id %>" required>
+
+                            <option value="">Select a Status</option>
+
+                            <option value="Owned">Owned</option>
+
+                            <option value="In Progress">In Progress</option>
+
+                            <option value="Completed">Completed</option>
+
+                        </select>
+
+                        <button class="btn1" type="submit">
+                            Update Status
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </main>
+
+    <%- include('partials/footer.ejs') %>
+
+</body>
+ 
+</html>

@@ -1,25 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
     <%- include('partials/includes.ejs') %>
 </head>
-<body>
+
+<body class="body">
     <%- include('partials/navbar.ejs') %>
-    <h1>Login</h1>
-
-    <form action="/login" method="post">
-        <label for="username-input">Username</label>
-        <input id="username-input" name="username">
-        <br/>
-        <label for="password-input">Password</label>
-        <input id="password-input" name="password">
-
-        <button>Login</button>
-        
-    </form>
+    
+    <header>
+        <h1 class="header">Login</h1>
+    </header>
+    
+    <main class="text-center">
+        <div class="specific-game">
+            <form action="/login" method="post">
+                <label for="username-input">Username</label>
+                
+                <input class="btn2" id="username-input" name="username" type="text">
+                
+                <br>
+                <br>
+                
+                <label for="password-input">Password</label>
+                
+                <input class="btn2" id="password-input" name="password" type="password">
+                
+                <br>
+                <br>
+                
+                <button class="btn1" type="submit">Login</button>
+            </form>
+        </div>
+    </main>
+    
     <%- include('partials/footer.ejs') %>
 </body>
+
 </html>

@@ -1,0 +1,74 @@
+.header{
+    text-align: center;
+    padding-top: 20px;
+    color: rgb(3, 87, 0);
+    padding: 10px;
+    padding-bottom: 10px;
+}
+
+.header2{
+    text-align: center;
+    padding-top: 15px;
+    color: rgb(4, 90, 1);
+}
+
+.body{
+    background-color: rgb(201, 248, 188);
+}
+
+.btn1{
+    background-color: rgb(57, 124, 55);
+    color: white;
+    border-radius: 5px;
+}
+
+.btn2{
+    background-color: rgb(203, 245, 200);
+    color: black;
+    border-radius: 10px;
+    border: 2px solid rgb(57, 124, 55);
+}
+
+.btn3{
+    background-color: rgb(97, 192, 94);
+    color: black;
+    border-radius: 10px;
+}
+
+.btn4{
+    background-color: rgb(125, 203, 122);
+    color: black;
+    border-radius: 5px;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.specific-game{
+    border: 3px solid rgb(11, 51, 9);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    margin: 15px;
+}
+
+.genre{
+    font-style: italic;
+}
+
+#rawgGamesContainer{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.btn3-container{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
